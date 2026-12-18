@@ -27,7 +27,7 @@ jobs:
           file: 'beacon-node-oapi.json'
           target: 'deploy/releases/${{ matrix.release }}/beacon-node-oapi.json'
       - name: Save releases (artifact)
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v3.2.1
         with:
           name: releases
           retention-days: 7
@@ -37,8 +37,8 @@ jobs:
     needs: releases
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v2
+      - uses: actions/checkout@v2.8.0
+      - uses: actions/setup-node@v2.5.2
       - run: npm i -g @apidevtools/swagger-cli@4
       - name: Prepare deploy directory
         run: |
@@ -47,14 +47,14 @@ jobs:
           cp -r assets ./deploy
           cp index.html ./deploy
       - name: Restore releases
-        uses: actions/download-artifact@v3
+        uses: actions/download-artifact@v3.0.2
         with:
           name: releases
           path: deploy/releases
       - name: Bundle spec
         run: "swagger-cli bundle ./beacon-node-oapi.yaml -r -t yaml -o ./deploy/beacon-node-oapi.yaml"
       - name: Publish to Github Pages
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v3.9.3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./deploy
